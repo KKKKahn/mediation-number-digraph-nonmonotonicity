@@ -1,0 +1,439 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Dq}{\Delta(q)}
+\title{Infinitely many drops in the mediation number of a digraph}
+\author{Lijie Yang\\ Shenzhen University, Shenzhen, China\\ Email: ylj.kahn@gmail.com}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The mediation number $\mu(n)$ is the smallest possible maximum in-degree of a mediated digraph on $n$ vertices. We show it is not nondecreasing. For every prime $p$ and integer $t\ge 1$, with $q=p^{2t}$,
+\[
+\mu(p^{4t}+p^{2t})=p^{2t}+1>p^{2t}=\mu(p^{4t}+p^{2t}+1);
+\]
+in particular $\mu(20)=5>4=\mu(21)$ and $\mu(90)=10>9=\mu(91)$.
+Thus the mediation number $\mu(n)$ is not nondecreasing, answering
+Problem~6.4 of Gutin et al.\ (2005) in the negative, with infinitely
+many drops of exactly one. More generally, if a projective plane of
+order $q\ge2$ exists and $\Delta(q)$---equal to $q+1$ for
+$q\equiv0,3\pmod4$ and to $q-1$ for $q\equiv1,2\pmod4$---is not a
+square, then $\mu(q^2+q)=q+1$ and $\mu(q^2+q+1)=q$. The lower bound
+uses the classical Bose--Connor determinant obstruction for pair
+coverings; neither that obstruction nor the known values
+$\mu(21)=4$, $\mu(20)\le5$ and $C(20,5,2)=21$ is claimed as new.
+To the best of our knowledge, what is new is the connection of the criterion to $\mu$, including
+the equivalence $\mu(q(q+1))=q\iff C(q(q+1),q+1,2)=q(q+1)$, the
+deletion-and-repair upper-bound construction valid for every
+projective-plane order, and the resulting exact drops at all
+square prime powers $q=p^{2t}$.
+
+\medskip\noindent\textbf{Keywords:} mediation number; mediated digraph; pair covering; projective plane; determinant obstruction\\
+\textbf{MSC 2020:} 05C20, 05B05
+\end{abstract}
+
+\section{Introduction}
+A digraph is \emph{mediated} if every two distinct vertices are joined
+by an arc in at least one direction or have a common out-neighbour.
+The \emph{mediation number} $\mu(n)$ is the minimum possible maximum
+in-degree of a mediated digraph on $n$ vertices. In 2005, Gutin et al. \cite[pp.~41--42]{GutinEtAl} introduced the
+graph-theoretic notion of a mediated digraph and its associated
+mediation number $\mu(n)$, motivated by problems concerning
+multi-particle nonlocality in quantum mechanics. They asked
+\cite[Problem~6.4, pp.~42, 50]{GutinEtAl}: ``Is
+$\mu(n)\le\mu(n+1)$ for each $n$?'' The same problem also appears
+in \cite{CameronWest}. We answer in the negative,
+with infinitely many strict drops of size one.
+
+Monotonicity is the natural first guess for such a parameter: deleting
+a vertex from an optimal mediated digraph on $n+1$ vertices leaves a
+digraph on $n$ vertices whose maximum in-degree has not increased, so
+one might expect the optimum for $n$ to be no larger. The flaw is that
+deletion can destroy mediation: pairs whose only common out-neighbour
+was the deleted vertex, and which are joined by no arc, become
+unmediated, and repairing them may cost an extra unit of in-degree
+somewhere. This paper shows the repair cost is real and occurs
+infinitely often: at $n=20$ every mediated digraph has a vertex of
+in-degree at least $5$, while on $21$ vertices in-degree $4$
+everywhere suffices. In other words, adding a vertex can make the
+problem strictly easier, because the larger instance can realise a
+highly symmetric finite-geometry configuration that the smaller one
+provably cannot approximate.
+
+From a theoretical computer science viewpoint, $\mu(n)$ is a
+min--max parameter of a directed graph defined by a local covering
+constraint: every pair must be ``served'' by an arc or by a common
+out-neighbour, and the cost is the largest number of arcs entering a
+vertex. Through the family correspondence below it is equivalently a
+pair-covering problem with a system of distinct representatives, so
+the result also separates two consecutive covering numbers exactly
+(Proposition~\ref{prop:equiv}). The obstruction is arithmetic rather
+than computational: a hypothetical optimal configuration is forced
+by counting to be so rigid that a determinant must be a perfect
+square, and at square prime powers it is not. The matching
+constructions are explicit finite-geometry repairs, not searches.
+
+Our main result, proved in Section~5, is the following.
+\begin{theorem}[Main theorem]\label{thm:main-intro}
+Let $q\ge2$, suppose a projective plane of order $q$ exists, and let
+$\Delta(q)=q+1$ for $q\equiv0,3\pmod4$ and $\Delta(q)=q-1$ for
+$q\equiv1,2\pmod4$. If $\Delta(q)$ is not a square, then
+$\mu(q^2+q)=q+1$ and $\mu(q^2+q+1)=q$. In particular, for every prime
+$p$ and $t\ge1$,
+$\mu(p^{4t}+p^{2t})=p^{2t}+1>p^{2t}=\mu(p^{4t}+p^{2t}+1)$.
+\end{theorem}
+
+\subsection{Literature review}
+The 2005 paper traces the underlying concept to the ``totally paired
+graphs'' of Jones--Linden--Massar \cite[p.~43]{GutinEtAl};
+the parameter $\mu(n)$ and the monotonicity problem originate there.
+Its counting bound \cite[Proposition~3.1, p.~44]{GutinEtAl},
+$\mu(n)\ge f(n):=\lceil(\sqrt{4n-3}-1)/2\rceil$, gives
+$f(20)=f(21)=4$ and so cannot separate the first counterexample.
+The bridge to covering theory is the family correspondence
+\cite[Proposition~4.1, p.~45]{GutinEtAl}: $\mu(n)\le d$ iff $n$ blocks
+on $n$ points, each of size at most $d+1$, cover every pair and admit
+a system of distinct representatives (SDR); the blocks are the closed
+in-neighbourhoods. Our lower bound uses only the covering property,
+whereas our constructions also preserve the SDR.
+
+Projective planes already give the known values on one side of each
+drop: planes exist at prime-power orders
+\cite[Theorem~4.2, p.~46]{GutinEtAl}, and
+$\mu(q^2+q+1)=q$ for prime powers $q$
+\cite[Corollary~4.5, p.~46]{GutinEtAl}; in particular $\mu(21)=4$ is
+an existing result, as is $\mu(20)\le5$
+\cite[Proposition~5.6, p.~48]{GutinEtAl}. More generally
+\cite[Theorem~5.1, pp.~46--47]{GutinEtAl} yields
+$\mu(q^2+q)\le q+1$ when $q-1$ is a prime power (e.g.\ $q=4,9$), but
+not, for instance, when $q=p^{2t}$ with $p$ odd and $t\ge2$, nor for
+$q=4^t$, $t\ge2$. Section~4 proves this upper bound for \emph{every}
+projective-plane order $q$, with no condition on $\Delta(q)$.
+
+The lower-bound obstruction is classical covering theory. Write
+$C(v,k,2)$ for the minimum number of $k$-subsets of a $v$-set covering
+every pair at least once (the final $2$ is the pair size). The
+determinant condition for symmetric pair coverings with $1$-regular
+excess is due to Bose--Connor \cite{BoseConnor}, as recorded by
+Franceti\'c, Herke and Horsley \cite{FranceticEtAl}, as an adaptation
+of the Bruck--Ryser--Chowla method. In particular $C(20,5,2)=21$ is
+known, and by Proposition~\ref{prop:equiv} below it is equivalent to
+$\mu(20)\ge5$ given $\mu(20)\le5$; neither is new here. To the best
+of our knowledge Problem~6.4 had no published answer; the known
+bounds left exactly the lower bound $\mu(20)\ge5$ missing. The
+separate question whether $\mu(n)\le f(n)+c$ for some constant $c$
+\cite[Conjecture~5.5, p.~48]{GutinEtAl} is not resolved here: at our
+drops $\mu$ equals $f(n)$ or $f(n)+1$.
+
+\subsection{Contributions}
+Let a projective plane of order $q\ge2$ exist and let $\Delta(q)$ be
+as in the abstract. If $\Delta(q)$ is not a square, Theorem~\ref{thm:main}
+gives $\mu(q^2+q)=q+1$ and $\mu(q^2+q+1)=q$. For every square prime
+power $q=p^{2t}$ ($p$ prime, $t\ge1$) the plane exists and
+$\Delta(q)$ is automatically a nonsquare, whence
+\begin{equation}\label{eq:drops}
+\mu(p^{4t}+p^{2t})=p^{2t}+1>p^{2t}=\mu(p^{4t}+p^{2t}+1),
+\end{equation}
+including $q=4$ ($\mu(20)=5>4=\mu(21)$), $q=9$
+($\mu(90)=10>9=\mu(91)$) and $q=16,25,\dots$; the earlier family
+$q=4^t$ is the case $p=2$. When $\Delta(q)$ is a square (e.g.\
+$q=3,5,8$) the criterion makes no assertion.
+
+The proof has three parts. First (Proposition~\ref{prop:equiv}), on
+the line $n=q(q+1)$ the mediation number attains its counting lower
+bound $q$ iff the covering number $C(n,q+1,2)$ attains $n$: there,
+the SDR condition comes for free. Second (Section~3), if
+$\mu(q^2+q)\le q$ a tight incidence count forces a symmetric covering
+whose excess is a perfect matching, and the classical determinant
+argument forces $\Delta(q)$ to be a square; the contrapositive is
+the lower bound. Third (Section~4), deleting a matched point and
+line from a projective plane and repairing the uncovered pairs on
+the deleted line, enlarging distinct remaining blocks while retaining
+an SDR, gives the matching upper bound. We do not claim as new the
+counting bound, the family correspondence, $\mu(21)=4$,
+$\mu(20)\le5$, $C(20,5,2)=21$, or the determinant obstruction itself.
+The novelty claimed is the connection of the criterion to $\mu$
+(including Proposition~\ref{prop:equiv}), the upper-bound
+construction for every plane order, and the exact drops
+\eqref{eq:drops} at all square prime powers.
+
+\section{Definitions and preliminaries}
+\begin{definition}[\cite{GutinEtAl}, pp.~41--42]
+A finite digraph $D=(V,A)$ is \emph{mediated} if for every distinct
+$x,y\in V$, $xy\in A$, $yx\in A$, or some $z$ has $xz,yz\in A$.
+With $N^-(z)=\{x:xz\in A\}$ and $N^-[z]=\{z\}\cup N^-(z)$,
+$\mu(n)=\min\{\max_z|N^-(z)|: D\text{ mediated},\,|V|=n\}$.
+Loops are never needed and are assumed absent.
+\end{definition}
+\begin{definition}
+A \emph{mediated family} on an $n$-point set $X$ is an indexed family
+$\mathcal B=(B_i)_{i=1}^n$, $B_i\subseteq X$ (repeats allowed), such
+that every pair of distinct points lies in some $B_i$ and $\mathcal B$
+has an SDR: distinct representatives $r_i\in B_i$.
+For $q\ge2$ set
+$\Delta(q)=q+1$ if $q\equiv0,3\pmod4$ and $\Delta(q)=q-1$ if
+$q\equiv1,2\pmod4$.
+\end{definition}
+\begin{lemma}[\cite{GutinEtAl}, Proposition~4.1, p.~45]\label{lem:family}
+$\mu(n)\le d$ iff there is a mediated family on $n$ points with all
+blocks of size at most $d+1$.
+\end{lemma}
+\begin{proof}
+If $D$ is mediated with maximum in-degree at most $d$, the blocks
+$B_z=N^-[z]$ cover every pair (a pair $\{x,y\}$ lies in $B_y$, $B_x$,
+or $B_z$ for a common out-neighbour $z$), have size at most $d+1$,
+and $z\in B_z$ is an SDR. Conversely, given such a family with SDR
+$(r_i)$, relabel blocks by their representatives as $B_z$, $z\in X$,
+and take arcs $xz$ for $x\in B_z\setminus\{z\}$. A pair in $B_z$ then
+has an arc one way if $z$ is one of the pair, and otherwise the
+common out-neighbour $z$; in-degrees are $|B_z|-1\le d$.
+\end{proof}
+Counting pairs covered by $n$ blocks of size at most $d+1$ gives the
+known bound \cite[Proposition~3.1, p.~44]{GutinEtAl}: $\mu(n)\le d$
+implies $d(d+1)\ge n-1$. We use it only through the following
+equivalence, which isolates where the SDR condition is automatic.
+\begin{proposition}\label{prop:equiv}
+For every integer $q\ge2$, with $n=q(q+1)$,
+\[
+\mu(n)=q\quad\Longleftrightarrow\quad C(n,q+1,2)=n.
+\]
+\end{proposition}
+\begin{proof}
+First, any pair covering of an $n$-set by $(q+1)$-sets has at least
+$n$ blocks: the blocks through a point $x$ must cover the other
+$n-1=q(q+1)-1$ points, each covering at most $q$ of them, so $x$
+lies in at least $q+1$ blocks; summing over $x$, $b$ blocks give
+$b(q+1)\ge n(q+1)$. Hence $C(n,q+1,2)\ge n$. Also $\mu(n)\ge q$,
+since $d\le q-1$ gives $d(d+1)\le q(q-1)<n-1$.
+
+If $\mu(n)=q$, Lemma~\ref{lem:family} gives $n$ blocks of size at
+most $q+1$ covering all pairs; enlarging them to $(q+1)$-sets shows
+$C(n,q+1,2)\le n$, hence equality. Conversely, if $C(n,q+1,2)=n$,
+take $n$ covering $(q+1)$-sets. By the count above every point lies
+in at least $q+1$ blocks, and the total incidence count is exactly
+$n(q+1)$, so every point lies in exactly $q+1$ blocks: the incidence
+bipartite graph is $(q+1)$-regular, hence has a perfect matching
+(Hall's theorem), i.e.\ an SDR. Lemma~\ref{lem:family} gives
+$\mu(n)\le q$, and with $\mu(n)\ge q$ equality holds.
+\end{proof}
+For $q=4$ this says $\mu(20)=4\iff C(20,5,2)=20$; since the classical
+value is $C(20,5,2)=21$ and $\mu(20)\le5$ is known, $\mu(20)=5$. The
+next section reproves the needed obstruction self-containedly for
+general $q$, in the form used below.
+
+\section{The lower bound}
+The determinant obstruction used here is classical
+\cite{BoseConnor,FranceticEtAl}; we give a self-contained proof for
+pair coverings and claim only its application to $\mu$.
+\begin{proposition}\label{prop:lower}
+Let $q\ge2$. If $\Delta(q)$ is not a square, then
+$\mu(q^2+q)\ge q+1$ (equivalently, by Proposition~\ref{prop:equiv}
+and $\mu(q(q+1))\ge q$, $C(q(q+1),q+1,2)\ge q(q+1)+1$).
+\end{proposition}
+\begin{proof}
+Suppose $\mu(n)\le q$ for $n=q(q+1)$. By Lemma~\ref{lem:family},
+$n$ blocks $B_1,\dots,B_n$ of size at most $q+1$ cover all pairs.
+For $x$ in the point set $X$ let $r_x$ be the number of blocks
+containing $x$ (with multiplicity). These blocks cover the $n-1$
+other points, at most $q$ each, so $qr_x\ge n-1=q(q+1)-1>q^2$ and
+$r_x\ge q+1$. Counting incidences,
+$n(q+1)\le\sum_x r_x=\sum_i|B_i|\le n(q+1)$; hence
+$r_x=q+1$ for all $x$ and $|B_i|=q+1$ for all $i$.
+
+Let $\lambda_{xy}$ be the number of blocks containing distinct
+$x,y$; $\lambda_{xy}\ge1$. For fixed $x$,
+$\sum_{y\ne x}\lambda_{xy}=\sum_{i\ni x}(|B_i|-1)=(q+1)q=n$, so
+$\sum_{y\ne x}(\lambda_{xy}-1)=1$: each $x$ has a unique partner $y$
+with $\lambda_{xy}=2$, and $\lambda_{xz}=1$ otherwise. These pairs
+form a perfect matching on $X$; let $P$ be its adjacency matrix,
+$A$ the point--block incidence matrix, $I,J$ the identity and
+all-ones matrices. Reading off diagonal and off-diagonal entries,
+\begin{equation}\label{eq:AAT}
+AA^{\mathsf T}=qI+J+P.
+\end{equation}
+Write $m=n/2=q(q+1)/2$. On $\operatorname{span}\{\mathbf 1\}$,
+$qI+J+P$ acts as $q+n+1=(q+1)^2$; on the $(m-1)$-dimensional space
+of vectors constant on matched pairs with coordinate sum $0$ it acts
+as $q+1$ (there $J=0$, $P=1$); on the $m$-dimensional space of
+vectors antisymmetric on each pair it acts as $q-1$ (there $J=0$,
+$P=-1$). These spaces are pairwise orthogonal and span
+$\mathbb R^X$, so
+\[
+\det(AA^{\mathsf T})=(q+1)^{m+1}(q-1)^m=\det(A)^2,
+\]
+a perfect square. Hence for every prime $\ell$,
+$(m+1)v_\ell(q+1)+mv_\ell(q-1)$ is even. If $m$ is even, $q+1$ is a
+square; if $m$ is odd, $q-1$ is a square. Since
+$m=q(q+1)/2$ is even exactly for $q\equiv0,3\pmod4$, in either case
+$\Delta(q)$ is a square---contrary to hypothesis.
+\end{proof}
+
+\section{The upper bounds}
+For prime-power $q$, $\mu(q^2+q+1)=q$ is
+\cite[Corollary~4.5, p.~46]{GutinEtAl} (in particular $\mu(21)=4$);
+the proof below uses only existence of the plane, and the second
+bound---for every plane order---is the construction contributed here.
+\begin{proposition}\label{prop:upper}
+If a projective plane of order $q$ exists, then
+$\mu(q^2+q+1)=q$ and $\mu(q^2+q)\le q+1$.
+\end{proposition}
+\begin{proof}
+Let $X,\mathcal L$ be the points and lines; $|X|=|\mathcal L|=
+q^2+q+1$, each line has $q+1$ points, each point lies on $q+1$ lines,
+and two distinct points determine a unique line. In the incidence
+bipartite graph, any $\mathcal A\subseteq\mathcal L$ has neighbour
+set $N(\mathcal A)$ with $(q+1)|\mathcal A|\le(q+1)|N(\mathcal A)|$,
+so Hall's theorem gives a perfect matching: a bijection
+$r:\mathcal L\to X$ with $r(M)\in M$. The lines thus form a mediated
+family with blocks of size $q+1$, so $\mu(q^2+q+1)\le q$ by
+Lemma~\ref{lem:family}; the counting bound $d(d+1)\ge q(q+1)$ forces
+$d\ge q$, proving equality.
+
+For the second bound, fix $L\in\mathcal L$, put $p=r(L)$,
+$X_0=X\setminus\{p\}$, $\mathcal L_0=\mathcal L\setminus\{L\}$,
+$S=L\setminus\{p\}$, and initial blocks $B_M=M\setminus\{p\}$ for
+$M\in\mathcal L_0$. There are $q^2+q$ points and blocks, and
+$r(M)\ne p$ for $M\ne L$, so $r$ restricts to an SDR. Pairs not
+contained in $S$ are already covered: their unique line is not $L$
+and survives deletion of $p$. It remains to repair the pairs inside
+$S$ (the pairs whose unique line was $L$).
+
+For each two-element $E\subseteq S$ choose an endpoint $x(E)\in E$,
+the other being $y(E)$. For $x\in S$ let
+$\mathcal E_x=\{E:x(E)=x\}$ and $\mathcal C_x=\{M\in\mathcal L_0:
+x\in M\}$. Then $|\mathcal E_x|\le q-1$ (there are $q-1$ other points
+of $S$) while $|\mathcal C_x|=q$ ($x$ lies on $q+1$ lines, one of
+which is $L$), so choose an injection $f_x:\mathcal E_x\to\mathcal C_x$
+and set $M_E=f_{x(E)}(E)$. The lines $M_E$ are distinct for distinct
+$E$: within one $\mathcal E_x$ by injectivity of $f_x$, and across
+$x\ne x'$ because $\mathcal C_x\cap\mathcal C_{x'}=\varnothing$ (a
+common line through $x,x'$ would be $L\notin\mathcal L_0$). Define
+the repaired block $C_M=B_M\cup\{y(E)\}$ if $M=M_E$ for some $E$, and
+$C_M=B_M$ otherwise; this is unambiguous since the $M_E$ are
+distinct, so each block is enlarged at most once.
+
+Coverage: pairs outside $S$ were covered already and blocks only
+grow; a pair $E=\{u,v\}\subseteq S$ lies in $C_{M_E}$, since
+$x(E)\in M_E$ by construction and $y(E)$ was added. Sizes:
+$M_E$ contains $x(E)$ but neither $y(E)$ nor $p$ (the unique line
+through either pair with $x(E)$ is $L$), so $|B_{M_E}|=q+1$ and
+$|C_{M_E}|=q+2$; all other blocks have size at most $q+1$. Finally
+$B_M\subseteq C_M$, so $r$ remains an SDR. Thus $(C_M)$ is a mediated
+family on $q^2+q$ points with blocks of size at most $q+2$, and
+Lemma~\ref{lem:family} with $d=q+1$ gives $\mu(q^2+q)\le q+1$.
+\end{proof}
+
+\section{Exact drops at square prime powers}
+\begin{theorem}\label{thm:main}
+Let $q\ge2$ and suppose a projective plane of order $q$ exists. If
+$\Delta(q)$ is not a square, then
+$\mu(q^2+q)=q+1$ and $\mu(q^2+q+1)=q$: $\mu$ drops by exactly one
+between these consecutive arguments.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:lower} gives $\mu(q^2+q)\ge q+1$ and
+Proposition~\ref{prop:upper} gives $\mu(q^2+q)\le q+1$ and
+$\mu(q^2+q+1)=q$.
+\end{proof}
+\begin{corollary}\label{cor:square}
+The mediation number $\mu(n)$ is the smallest possible maximum in-degree of a mediated digraph on $n$ vertices. We show it is not nondecreasing. For every prime $p$ and integer $t\ge1$,
+\[
+\mu(p^{4t}+p^{2t})=p^{2t}+1>p^{2t}=\mu(p^{4t}+p^{2t}+1).
+\]
+Hence $\mu$ has infinitely many drops and
+\cite[Problem~6.4, p.~50]{GutinEtAl} has a negative answer; in
+particular $\mu(20)=5>4=\mu(21)$.
+\end{corollary}
+\begin{proof}
+Put $q=p^{2t}$, a prime power, so a plane of order $q$ exists
+\cite[Theorem~4.2, p.~46]{GutinEtAl}. If $p=2$ then $4\mid q$,
+$\Delta(q)=q+1$, and $(p^t)^2=q<q+1<(p^t+1)^2=q+2p^t+1$. If $p$ is
+odd then $q\equiv1\pmod4$, $\Delta(q)=q-1$, and
+$(p^t-1)^2=q-2p^t+1<q-1<q=(p^t)^2$ (using $p^t\ge3$). In both cases
+$\Delta(q)$ lies strictly between consecutive squares, so
+Theorem~\ref{thm:main} applies with $q^2+q=p^{4t}+p^{2t}$. As
+$p,t$ vary these arguments are unbounded, giving infinitely many
+distinct drops; $p=2$, $t=1$ gives $\mu(20)=5>4=\mu(21)$.
+\end{proof}
+\begin{remark}
+The criterion also applies at $q=7,11,13$ ($\Delta(q)=8,12,12$), and
+gives no conclusion at $q=2,3,5,8,17$ ($\Delta(q)=1,4,4,9,16$).
+Small witnesses $D=\{-3,-2,-1,0,4,7\}\subseteq\mathbb Z_{20}$ and
+$D'=\{0,1,4,14,16\}\subseteq\mathbb Z_{21}$ with $D-D=\mathbb Z_{20}$,
+$D'-D'=\mathbb Z_{21}$ give $\mu(20)\le5$ and $\mu(21)\le4$ directly
+via translates, but both bounds were already known
+\cite[Proposition~5.6, p.~48; Corollary~4.5, p.~46]{GutinEtAl}.
+The accompanying \texttt{Mu.lean} is only a partial (Stage~A)
+formalisation in Lean~4, with no \texttt{sorry}, covering the
+definitions, the family correspondence and the small witnesses; in
+particular the determinant lower bound $\mu(20)\ge5$,
+Proposition~\ref{prop:equiv} and Corollary~\ref{cor:square} are
+\emph{not} formalised, and no claim of full formalisation is made.
+\end{remark}
+
+\subsection*{Examples and open problems}
+The first drops given by Corollary~\ref{cor:square} are
+\[
+\begin{array}{c|c|c|c}
+q & n=q^2+q & \mu(n) & \mu(n+1)\\\hline
+4 & 20 & 5 & 4\\
+9 & 90 & 10 & 9\\
+16 & 272 & 17 & 16\\
+25 & 650 & 26 & 25
+\end{array}
+\]
+Thus the drop is not a small-case accident: the same arithmetic
+obstruction recurs at every square prime power, while the projective
+plane supplies the cheaper configuration one vertex later. A direct
+consequence is that no bound of the form $\mu(n)\le\mu(n+1)$ can be
+used to transfer constructions or lower bounds between consecutive
+$n$ without additional argument.
+
+Several questions remain. When $\Delta(q)$ is a square
+(e.g.\ $q=3,5,8,17$) the determinant obstruction vanishes and the
+values $\mu(q^2+q)$ are not settled by this method; determining them
+would require either new constructions or a finer obstruction.
+It is also open whether drops larger than one occur, whether
+$\mu(n)\le f(n)+c$ for some constant $c$ and the counting bound
+$f(n)=\lceil(\sqrt{4n-3}-1)/2\rceil$ \cite[Conjecture~5.5]{GutinEtAl},
+and what the computational complexity is of deciding $\mu(n)\le d$
+for a given $n$ and $d$, or of recognising mediated digraphs with
+bounded maximum in-degree. We make no claim on these problems; they
+are recorded because the present exact separation suggests that
+$\mu$ is governed by finite-geometry arithmetic at least as much as
+by generic graph structure.
+
+\paragraph{Declaration on the use of AI tools.}
+AI tools assisted with literature search, computation, and drafting;
+the author verified all claims and takes full responsibility.
+
+\begin{thebibliography}{9}
+\bibitem{GutinEtAl} G.~Gutin, N.~Jones, A.~Rafiey, S.~Severini, and
+A.~Yeo, ``Mediated digraphs and quantum nonlocality'',
+\emph{Discrete Applied Mathematics} 150(1--3) (2005) 41--50.
+DOI: 10.1016/j.dam.2005.05.002. arXiv:math/0411653. (Page numbers
+cited are journal pages; Problem~6.4 is on p.~50.)
+\bibitem{CameronWest} P.~J.~Cameron and D.~B.~West, ``Research
+problems from the 20th British Combinatorial Conference'',
+\emph{Discrete Mathematics} 308 (2008) 621--630.
+
+\bibitem{BoseConnor} R.~C.~Bose and W.~S.~Connor, ``Combinatorial
+properties of group divisible incomplete block designs'',
+\emph{Annals of Mathematical Statistics} 23(3) (1952) 367--383.
+DOI: 10.1214/aoms/1177729382. (Cited for attribution, as recorded in
+\cite{FranceticEtAl}; the proof of Proposition~\ref{prop:lower} is
+self-contained.)
+\bibitem{FranceticEtAl} N.~Franceti\'c, S.~Herke, and D.~Horsley,
+``More nonexistence results for symmetric pair coverings'',
+\emph{Linear Algebra and its Applications} 487 (2015) 43--73.
+DOI: 10.1016/j.laa.2015.09.006. arXiv:1505.05949.
+\end{thebibliography}
+\end{document}
